@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>华山劳务 · 农民工工会联合会小助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部：工会名称和会标 -->
+        <div class="header">
+            <img src="worker.png" alt="会标" class="logo" id="logoImg">
+            <h1>农民工工会联合会小助手</h1>
+        </div>
+
+        <!-- 数字人区域 -->
+        <div class="digital-human">
+            <div class="avatar-area">
+                <img src="worker.png" alt="数字人" class="avatar" id="avatar">
+                <div class="mouth" id="mouth"></div>
+            </div>
+            <div class="speech-bubble" id="bubble">
+                您好！我是工会小助手，请问有什么可以帮您？
+            </div>
+        </div>
+
+        <!-- 快捷按钮 -->
+        <div class="quick-buttons">
+            <button onclick="askQuestion('介绍工会联合会')">🏢 工会全景</button>
+            <button onclick="askQuestion('入会流程')">📝 入会指南</button>
+            <button onclick="askQuestion('权益保障')">⚖️ 权益答疑</button>
+            <button onclick="openFeedback()">📢 申诉反馈</button>
+        </div>
+
+        <!-- 对话与输入区 -->
+        <div class="chat-box">
+            <div class="chat-log" id="chatLog">
+                <div class="message bot">您好！我是工会小助手，请问有什么可以帮您？</div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="输入问题..." onkeypress="if(event.key==='Enter') ask()">
+                <button id="voiceBtn">🎤 语音</button>
+                <button id="sendBtn" onclick="ask()">发送</button>
+            </div>
+        </div>
+
+        <!-- 二维码及反馈入口提示 -->
+        <div class="footer-note">
+            <p>📱 扫一扫提交入会申请 / 投诉建议</p>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+
+    <!-- 引入依赖 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="knowledge.json" type="application/json" id="knowledgeData"></script>
+    <script src="script.js"></script>
+</body>
+</html>
